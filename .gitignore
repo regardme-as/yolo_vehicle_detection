@@ -1,0 +1,10 @@
+# Python 项目常用忽略
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+*.egg-info/
+.idea/
+.vscode/
