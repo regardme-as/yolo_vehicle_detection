@@ -13,15 +13,14 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("🚗 车辆检测软件 - YOLOv8 + PyQt5")
-        self.setGeometry(100, 100, 900, 600)
+        # 关键：设置窗口大小固定（不能调整）
+        self.setFixedSize(900, 600)  # 900x600 是固定大小
 
-        # 初始化变量
+        # 其他初始化代码保持不变...
         self.cap = None
-        self.model = YOLO('yolov8n.pt')  # 加载模型
+        self.model = YOLO('yolov8n.pt')
         self.timer = QTimer()
         self.timer.timeout.connect(self.update_frame)
-
-        # UI 设置
         self.setup_ui()
 
     def setup_ui(self):
